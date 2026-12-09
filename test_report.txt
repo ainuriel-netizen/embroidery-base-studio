@@ -1,0 +1,57 @@
+Embroidery Base Studio 0.5.5 | 2026-12-09T06:34:15.696034
+Linux-6.18.64-x86_64-with-glibc2.41 | Python 3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]
+test_back_adaptation (__main__.CoreTests.test_back_adaptation) ... ok
+test_back_extend_preserves_angle (__main__.CoreTests.test_back_extend_preserves_angle) ... ok
+test_back_merge_preserves_line (__main__.CoreTests.test_back_merge_preserves_line) ... ok
+test_back_merge_protect_junctions_and_colors (__main__.CoreTests.test_back_merge_protect_junctions_and_colors) ... ok
+test_cutouts (__main__.CoreTests.test_cutouts) ... ok
+test_diagonal_coordinates (__main__.CoreTests.test_diagonal_coordinates) ... ok
+test_empty_pattern (__main__.CoreTests.test_empty_pattern) ... ok
+test_exports (__main__.CoreTests.test_exports) ... ok
+test_fractional_anisotropic_count (__main__.CoreTests.test_fractional_anisotropic_count) ... ok
+test_half_policy_precedence (__main__.CoreTests.test_half_policy_precedence) ... ok
+test_half_universal (__main__.CoreTests.test_half_universal) ... ok
+test_invalid_dimensions (__main__.CoreTests.test_invalid_dimensions) ... ok
+test_knot_add_and_conflict (__main__.CoreTests.test_knot_add_and_conflict) ... ok
+test_knot_global_assignment (__main__.CoreTests.test_knot_global_assignment) ... ok
+test_knot_import_and_metadata (__main__.CoreTests.test_knot_import_and_metadata) ... ok
+test_knot_only (__main__.CoreTests.test_knot_only) ... ok
+test_knot_proposal_and_approval (__main__.CoreTests.test_knot_proposal_and_approval) ... ok
+test_knot_shared (__main__.CoreTests.test_knot_shared) ... ok
+test_knot_unresolved_and_manual (__main__.CoreTests.test_knot_unresolved_and_manual) ... ok
+test_local_risks (__main__.CoreTests.test_local_risks) ... ok
+test_manual_edit (__main__.CoreTests.test_manual_edit) ... ok
+test_outside_warning (__main__.CoreTests.test_outside_warning) ... ok
+test_overlap_warning (__main__.CoreTests.test_overlap_warning) ... ok
+test_parse_unicode_and_bad_xml (__main__.CoreTests.test_parse_unicode_and_bad_xml) ... ok
+test_shared_holes (__main__.CoreTests.test_shared_holes) ... ok
+test_single_cross (__main__.CoreTests.test_single_cross) ... ok
+test_techniques (__main__.CoreTests.test_techniques) ... ok
+test_tent_import_and_geometry (__main__.CoreTests.test_tent_import_and_geometry) ... ok
+test_tent_shared (__main__.CoreTests.test_tent_shared) ... ok
+test_variable_radius_risks (__main__.CoreTests.test_variable_radius_risks) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.172s
+
+OK
+
+test_attachment (__main__.ProductionTests.test_attachment) ... ok
+test_bundle (__main__.ProductionTests.test_bundle) ... ok
+test_calibration_export (__main__.ProductionTests.test_calibration_export) ... ok
+test_calibration_specs (__main__.ProductionTests.test_calibration_specs) ... ok
+test_kerf (__main__.ProductionTests.test_kerf) ... ok
+test_profiles (__main__.ProductionTests.test_profiles) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 9.116s
+
+OK
+
+test_editor_workflow (__main__.GuiTests.test_editor_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.048s
+
+OK
+

@@ -2,75 +2,99 @@
 
 **Python desktop prototype · v0.5.5 · Work in progress**
 
-Embroidery Base Studio is an experimental desktop tool for converting supported OXS cross-stitch patterns into editable, perforated embroidery bases. It generates contours, candidate internal cutouts and puncture holes from stitch coordinates, with visualization and fabrication-oriented export.
+Embroidery Base Studio is an experimental desktop tool that converts supported OXS cross-stitch patterns into editable, perforated bases for embroidery, with previews and fabrication-oriented exports. It explores a practical problem: placing puncture holes only where the stitches require them while generating an outer contour and optional internal cutouts.
 
-> **Experimental prototype:** digital geometry does not guarantee physical durability or production readiness. Verify materials, hole sizes, bridges and cutting tolerances independently.
-
-## Capabilities
-
-- Import supported OXS / OXS.XML patterns.
-- Generate outer contours, candidate internal cutouts and stitch-based puncture holes.
-- Edit cutouts and holes; adjust positions, diameter, and some geometry parameters.
-- Preview embroidery and base geometry; manually review backstitch and French-knot adaptations.
-- Save editable `.ebs` projects.
-- Export SVG, DXF, PNG previews and reports; optional STL output (may be slow).
-- Run automated tests and experimental calibration tools.
-
-### Version 0.5.5
-
-Includes heuristic backstitch adaptation suggestions such as merging selected collinear segments and relocating fractional endpoints. Proposals require visual inspection. See [release notes](RELEASE_0.5.5.md).
+> **Prototype, not production-ready.** Geometry, material strength, cutting kerf, stitch placement, and machine-specific tolerances must be checked independently before physical fabrication. The app has not been validated through physical production testing.
 
 ## Screenshots
 
-The screenshots use an **original synthetic demonstration pattern**, not a third-party embroidery chart.
+The screenshots below use an **original procedurally generated demonstration pattern** included in this repository, not a commercial embroidery design.
 
-![Editor](docs/images/editor.png)
+![Desktop editor with the generated perforated base](docs/images/editor.png)
 
-![Stitch visualization](docs/images/stitch_view.png)
+<details>
+<summary>Stitch-layer view</summary>
 
-## Windows quick start
+![Stitch-layer display](docs/images/stitch_view.png)
 
-1. Install Python 3.13.
-2. Clone or download the repository.
-3. Run `Start_Windows.bat` to set up dependencies and launch the application.
-4. Open `examples/original_compass_demo.oxs` to try the included original pattern.
+</details>
 
-Alternatively: `pip install -r requirements.txt`, then `python app.py`.
+## What it does
 
-Dependencies include Tkinter, Shapely, NumPy, SciPy, Matplotlib, ezdxf, trimesh and Pillow.
+- Imports supported **OXS / OXS.XML** stitch patterns and interprets stitch coordinates and palette data.
+- Generates perforated base geometry, outer contours, and candidate internal cutouts.
+- Offers interactive editing of cutouts and holes, including add/remove/move/diameter adjustments and limited undo/redo.
+- Supports technique selection, half-stitch direction controls, and manual review of French-knot and backstitch adaptations.
+- Saves editable **`.ebs` projects** containing the original imported XML and project settings; treat these files as private when source patterns are licensed.
+- Exports SVG, DXF, preview PNG, and a report; STL generation is optional and may be slow for complex designs.
+- Provides calibration and fabrication-related tools for experimental workflows.
+
+### What's new in v0.5.5
+
+Backstitch adaptation can propose merging certain collinear segments and relocating fractional endpoints toward appropriate grid points. The original source pattern is preserved. All proposals require review; the method is heuristic and not guaranteed to produce an aesthetically correct result.
+
+See [Release notes](RELEASE_0.5.5.md) and [Changelog](CHANGELOG.md) for details.
+
+## Run locally (Windows)
+
+1. Install **Python 3.13**.
+2. Download or clone this repository.
+3. Double-click `Start_Windows.bat`. It creates a virtual environment and installs the dependencies on first run.
+4. Select **Open OXS**, then choose `examples/original_compass_demo.oxs` to explore the editor without any third-party pattern files.
+
+Alternatively, after installing dependencies from `requirements.txt`, run `python app.py`.
+
+**Dependencies:** Python, Tkinter, Shapely, NumPy, SciPy, Matplotlib, ezdxf, trimesh, Pillow. Tkinter availability depends on the system Python distribution.
 
 ## Original demonstration patterns
 
-The `examples/original_patterns/` folder contains four original patterns:
+Four original embroidery designs are available under [`examples/original_patterns/`](examples/original_patterns):
 
-| Design | Purpose |
+| Pattern | Purpose | Chart |
+| --- | --- | --- |
+| Original Compass | Symmetric geometric test motif | [Chart](examples/original_patterns/Original_Compass/Stitch_Chart.png) |
+| Frost Lace | Branching snowflake and narrow material regions | [Chart](examples/original_patterns/Frost_Lace/Stitch_Chart.png) |
+| Botanical Heart | Organic shape with floral detailing | [Chart](examples/original_patterns/Botanical_Heart/Stitch_Chart.png) |
+| Garden Rosette | Radial floral geometry | [Chart](examples/original_patterns/Garden_Rosette/Stitch_Chart.png) |
+
+The patterns contain full crosses and approximate palette colors; they are intended for experimentation and stitching. No floss-number matching is provided. The supplied cross-stitch charts are distinct from physical manufacturing instructions. Each OXS file can be opened directly in EBS. No third-party embroidery charts are included.
+
+## Test and validation
+
+Run `Run_Tests.bat` on Windows, or `python run_tests.py` in an appropriate desktop environment. GUI tests require a graphical display; on Linux, a virtual display such as Xvfb can be used.
+
+The supplied v0.5.5 release notes report **48 automated checks passing under Linux/Xvfb**. This does **not** constitute Windows compatibility certification, exhaustive regression testing on all OXS types, or physical manufacturing validation.
+
+## Structure
+
+| File / folder | Purpose |
 | --- | --- |
-| Original Compass | Symmetric geometric motif |
-| Frost Lace | Snowflake and narrow material regions |
-| Botanical Heart | Organic outline and small floral elements |
-| Garden Rosette | Radial floral geometry |
+| `app.py`, `legacy_ui.py` | Desktop editor and interface |
+| `core.py` | Parsing, geometry generation and export |
+| `backstitch_adaptation.py`, `knot_adaptation.py` | Stitch adaptation proposals |
+| `visualization.py`, `visualization_ui.py` | Visual previews |
+| `production.py`, `calibration.py` | Experimental fabrication and calibration workflows |
+| `run_tests.py`, `test_suite.py` and `test_*.py` | Automated checks |
+| `configs/` | Example configuration files |
+| `examples/` | Original synthetic demo pattern, generator and additional original charts |
+| `docs/images/` | Screenshots using the demo pattern |
 
-Each design has an OXS file and cross-stitch chart. Colors are illustrative and do not correspond to assigned DMC floss numbers. The project does not distribute commercial or third-party embroidery patterns.
+## Known limitations
 
-## Tests and limitations
+- Some OXS constructs are unsupported or need manual interpretation.
+- Backstitch, knot and decorative-element adaptations require visual inspection.
+- Complex full-size STL generation can be computationally expensive.
+- Not all combinations of editing operations or Windows installations have been tested.
+- A digital preview does not establish material durability, cut quality or safe manufacturability.
 
-Run `Run_Tests.bat` on Windows or `python run_tests.py` in a suitable graphical environment. The v0.5.5 release report records 48 automated Linux/Xvfb checks; this is not exhaustive Windows or manufacturing validation.
+## Development approach
 
-Some OXS constructs remain unsupported; manual review is required for decorations, knots and backstitch adaptations. STL generation on large designs may be computationally intensive.
+This is an independently directed, **AI-assisted development project**. AI tools have been used in implementing and iterating on code; the application is exercised through targeted tests, regression checks, and review of generated geometry. This repository documents an evolving prototype rather than presenting it as a finished commercial product.
 
-## Project organization
+## Rights and sample data
 
-- `app.py`, `legacy_ui.py` — desktop interface
-- `core.py` — parsing, geometry and export
-- `visualization*.py` — previews
-- `backstitch_adaptation.py`, `knot_adaptation.py` — adaptation proposals
-- `production.py`, `calibration.py` — experimental fabrication utilities
-- `run_tests.py`, `test_suite.py`, `test_*.py` — tests
-- `examples/` — original demo patterns
-- `docs/images/` — screenshots
+The repository includes an original generated demo. **Third-party embroidery charts, OXS files, and instructions are deliberately excluded.** Users are responsible for respecting the terms of any patterns they import. No license is granted for redistribution of third-party content.
 
-## Development notes
+## Project status
 
-This is an independently directed **AI-assisted software development project**, developed through iterative prototypes, regression checks and validation of generated geometry. It is not represented as a finished commercial tool.
-
-**Status:** active development, version 0.5.5.
+Active prototype development, **v0.5.5**. Issues, validation and feature work remain open.
